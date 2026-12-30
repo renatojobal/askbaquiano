@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AskBaquiano · Ask why the code is the way it is</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>/*__generated__*/
+:root { --font-display: 'Barlow Semi Condensed', system-ui, sans-serif; --font-body: 'Barlow', system-ui, sans-serif; --font-mono: 'JetBrains Mono', ui-monospace, monospace; --type-display: 600 60px/60px var(--font-display); --type-display-tracking: -0.5px; --type-headline: 600 34px/40px var(--font-display); --type-headline-tracking: 0px; --type-title: 600 20px/28px var(--font-body); --type-title-tracking: 0px; --type-title-sm: 600 16px/24px var(--font-body); --type-title-sm-tracking: 0px; --type-body: 400 17px/28px var(--font-body); --type-body-tracking: 0px; --type-body-sm: 400 15px/24px var(--font-body); --type-body-sm-tracking: 0px; --type-label: 500 12px/16px var(--font-mono); --type-label-tracking: 1.6px; --type-caption: 400 12px/16px var(--font-mono); --type-caption-tracking: 0.2px; --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-5: 20px; --space-6: 24px; --space-8: 32px; --space-10: 40px; --space-12: 48px; --space-16: 64px; --space-20: 80px; --space-24: 96px; --radius-sm: 2px; --radius-md: 3px; --radius-lg: 4px; --radius-full: 9999px; --size-control: 44px; --size-touch: 44px; --icon-stroke: 1.5; --color-background: #090c10; --color-on-background: #dfe5ec; --color-surface: #0f1318; --color-on-surface: #dfe5ec; --color-on-surface-variant: #9aa6b3; --color-surface-container: #151a21; --color-surface-container-high: #1b2028; --color-outline: #5f6b78; --color-outline-variant: #2a313a; --color-primary: #6fdcff; --color-on-primary: #053546; --color-primary-container: #07506a; --color-on-primary-container: #d9f6ff; --color-signal: #3cc8f5; --color-signal-dim: #086a8c; --color-error: #f4a29b; --color-on-error: #4d0f0a; --color-error-container: #7a1810; --color-on-error-container: #fde3e1; --color-warning-container: #6b4a07; --color-on-warning-container: #fdf0d0; --color-success-container: #1d5631; --color-on-success-container: #dcf3e2; --color-info-container: #1b3f73; --color-on-info-container: #dde9fb; --color-inverse-surface: #dfe5ec; --color-on-inverse-surface: #0f1318; --color-inverse-primary: #086a8c; --color-focus-ring: #a9ebff; --color-scrim: #090c10; --color-holo-1: #6fdcff; --color-holo-2: #6fdcff; --color-holo-3: #6fdcff; --elevation-1: 0 1px 2px rgba(0,0,0,.5); --elevation-2: 0 8px 24px rgba(0,0,0,.45); --elevation-3: 0 24px 64px rgba(0,0,0,.6); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark; --color-background: #090c10; --color-on-background: #dfe5ec; --color-surface: #0f1318; --color-on-surface: #dfe5ec; --color-on-surface-variant: #9aa6b3; --color-surface-container: #151a21; --color-surface-container-high: #1b2028; --color-outline: #5f6b78; --color-outline-variant: #2a313a; --color-primary: #6fdcff; --color-on-primary: #053546; --color-primary-container: #07506a; --color-on-primary-container: #d9f6ff; --color-signal: #3cc8f5; --color-signal-dim: #086a8c; --color-error: #f4a29b; --color-on-error: #4d0f0a; --color-error-container: #7a1810; --color-on-error-container: #fde3e1; --color-warning-container: #6b4a07; --color-on-warning-container: #fdf0d0; --color-success-container: #1d5631; --color-on-success-container: #dcf3e2; --color-info-container: #1b3f73; --color-on-info-container: #dde9fb; --color-inverse-surface: #dfe5ec; --color-on-inverse-surface: #0f1318; --color-inverse-primary: #086a8c; --color-focus-ring: #a9ebff; --color-scrim: #090c10; --color-holo-1: #6fdcff; --color-holo-2: #6fdcff; --color-holo-3: #6fdcff; --elevation-1: 0 1px 2px rgba(0,0,0,.5); --elevation-2: 0 8px 24px rgba(0,0,0,.45); --elevation-3: 0 24px 64px rgba(0,0,0,.6); } }
+:root[data-theme="dark"] { color-scheme: dark; --color-background: #090c10; --color-on-background: #dfe5ec; --color-surface: #0f1318; --color-on-surface: #dfe5ec; --color-on-surface-variant: #9aa6b3; --color-surface-container: #151a21; --color-surface-container-high: #1b2028; --color-outline: #5f6b78; --color-outline-variant: #2a313a; --color-primary: #6fdcff; --color-on-primary: #053546; --color-primary-container: #07506a; --color-on-primary-container: #d9f6ff; --color-signal: #3cc8f5; --color-signal-dim: #086a8c; --color-error: #f4a29b; --color-on-error: #4d0f0a; --color-error-container: #7a1810; --color-on-error-container: #fde3e1; --color-warning-container: #6b4a07; --color-on-warning-container: #fdf0d0; --color-success-container: #1d5631; --color-on-success-container: #dcf3e2; --color-info-container: #1b3f73; --color-on-info-container: #dde9fb; --color-inverse-surface: #dfe5ec; --color-on-inverse-surface: #0f1318; --color-inverse-primary: #086a8c; --color-focus-ring: #a9ebff; --color-scrim: #090c10; --color-holo-1: #6fdcff; --color-holo-2: #6fdcff; --color-holo-3: #6fdcff; --elevation-1: 0 1px 2px rgba(0,0,0,.5); --elevation-2: 0 8px 24px rgba(0,0,0,.45); --elevation-3: 0 24px 64px rgba(0,0,0,.6); }
+[data-theme-panel="dark"]:not(#_) { color-scheme: dark; --color-background: #090c10; --color-on-background: #dfe5ec; --color-surface: #0f1318; --color-on-surface: #dfe5ec; --color-on-surface-variant: #9aa6b3; --color-surface-container: #151a21; --color-surface-container-high: #1b2028; --color-outline: #5f6b78; --color-outline-variant: #2a313a; --color-primary: #6fdcff; --color-on-primary: #053546; --color-primary-container: #07506a; --color-on-primary-container: #d9f6ff; --color-signal: #3cc8f5; --color-signal-dim: #086a8c; --color-error: #f4a29b; --color-on-error: #4d0f0a; --color-error-container: #7a1810; --color-on-error-container: #fde3e1; --color-warning-container: #6b4a07; --color-on-warning-container: #fdf0d0; --color-success-container: #1d5631; --color-on-success-container: #dcf3e2; --color-info-container: #1b3f73; --color-on-info-container: #dde9fb; --color-inverse-surface: #dfe5ec; --color-on-inverse-surface: #0f1318; --color-inverse-primary: #086a8c; --color-focus-ring: #a9ebff; --color-scrim: #090c10; --color-holo-1: #6fdcff; --color-holo-2: #6fdcff; --color-holo-3: #6fdcff; --elevation-1: 0 1px 2px rgba(0,0,0,.5); --elevation-2: 0 8px 24px rgba(0,0,0,.45); --elevation-3: 0 24px 64px rgba(0,0,0,.6); }
+[data-theme-panel="light"]:not(#_) { color-scheme: light; --color-background: #090c10; --color-on-background: #dfe5ec; --color-surface: #0f1318; --color-on-surface: #dfe5ec; --color-on-surface-variant: #9aa6b3; --color-surface-container: #151a21; --color-surface-container-high: #1b2028; --color-outline: #5f6b78; --color-outline-variant: #2a313a; --color-primary: #6fdcff; --color-on-primary: #053546; --color-primary-container: #07506a; --color-on-primary-container: #d9f6ff; --color-signal: #3cc8f5; --color-signal-dim: #086a8c; --color-error: #f4a29b; --color-on-error: #4d0f0a; --color-error-container: #7a1810; --color-on-error-container: #fde3e1; --color-warning-container: #6b4a07; --color-on-warning-container: #fdf0d0; --color-success-container: #1d5631; --color-on-success-container: #dcf3e2; --color-info-container: #1b3f73; --color-on-info-container: #dde9fb; --color-inverse-surface: #dfe5ec; --color-on-inverse-surface: #0f1318; --color-inverse-primary: #086a8c; --color-focus-ring: #a9ebff; --color-scrim: #090c10; --color-holo-1: #6fdcff; --color-holo-2: #6fdcff; --color-holo-3: #6fdcff; --elevation-1: 0 1px 2px rgba(0,0,0,.5); --elevation-2: 0 8px 24px rgba(0,0,0,.45); --elevation-3: 0 24px 64px rgba(0,0,0,.6); }
+.t-display { font: var(--type-display); letter-spacing: var(--type-display-tracking); }
+.t-headline { font: var(--type-headline); letter-spacing: var(--type-headline-tracking); }
+.t-title { font: var(--type-title); letter-spacing: var(--type-title-tracking); }
+.t-title-sm { font: var(--type-title-sm); letter-spacing: var(--type-title-sm-tracking); }
+.t-body { font: var(--type-body); letter-spacing: var(--type-body-tracking); }
+.t-body-sm { font: var(--type-body-sm); letter-spacing: var(--type-body-sm-tracking); }
+.t-label { font: var(--type-label); letter-spacing: var(--type-label-tracking); }
+.t-caption { font: var(--type-caption); letter-spacing: var(--type-caption-tracking); }
+/*__end_generated__*/</style>
+<script type="application/json" id="tokens">{"meta": {"name": "Telemetry", "rationale": "Mission-control precision for a skim-first audience: cool graphite, one cyan signal, technical labels like a launch broadcast.", "themes": ["dark"]}, "themes": ["dark"], "scope": null, "primitives": {"neutral": {"0": "#ffffff", "50": "#eef2f6", "100": "#dfe5ec", "200": "#c3ccd6", "300": "#9aa6b3", "400": "#74808d", "500": "#5f6b78", "600": "#3d4651", "700": "#2a313a", "800": "#1b2028", "850": "#151a21", "900": "#0f1318", "950": "#090c10"}, "cyan": {"100": "#d9f6ff", "200": "#a9ebff", "300": "#6fdcff", "400": "#3cc8f5", "600": "#0b86b0", "700": "#086a8c", "800": "#07506a", "900": "#053546"}, "red": {"100": "#fde3e1", "300": "#f4a29b", "800": "#7a1810", "900": "#4d0f0a"}, "amber": {"100": "#fdf0d0", "300": "#f2c46b", "800": "#6b4a07", "900": "#3d2a04"}, "green": {"100": "#dcf3e2", "300": "#86d19c", "800": "#1d5631", "900": "#10331c"}, "blue": {"100": "#dde9fb", "300": "#93b8ef", "800": "#1b3f73", "900": "#0f2645"}}, "roles": {"dark": {"background": "{neutral.950}", "on-background": "{neutral.100}", "surface": "{neutral.900}", "on-surface": "{neutral.100}", "on-surface-variant": "{neutral.300}", "surface-container": "{neutral.850}", "surface-container-high": "{neutral.800}", "outline": "{neutral.500}", "outline-variant": "{neutral.700}", "primary": "{cyan.300}", "on-primary": "{cyan.900}", "primary-container": "{cyan.800}", "on-primary-container": "{cyan.100}", "signal": "{cyan.400}", "signal-dim": "{cyan.700}", "error": "{red.300}", "on-error": "{red.900}", "error-container": "{red.800}", "on-error-container": "{red.100}", "warning-container": "{amber.800}", "on-warning-container": "{amber.100}", "success-container": "{green.800}", "on-success-container": "{green.100}", "info-container": "{blue.800}", "on-info-container": "{blue.100}", "inverse-surface": "{neutral.100}", "on-inverse-surface": "{neutral.900}", "inverse-primary": "{cyan.700}", "focus-ring": "{cyan.200}", "scrim": "{neutral.950}", "holo-1": "{cyan.300}", "holo-2": "{cyan.300}", "holo-3": "{cyan.300}"}}, "resolved": {"dark": {"background": "#090c10", "on-background": "#dfe5ec", "surface": "#0f1318", "on-surface": "#dfe5ec", "on-surface-variant": "#9aa6b3", "surface-container": "#151a21", "surface-container-high": "#1b2028", "outline": "#5f6b78", "outline-variant": "#2a313a", "primary": "#6fdcff", "on-primary": "#053546", "primary-container": "#07506a", "on-primary-container": "#d9f6ff", "signal": "#3cc8f5", "signal-dim": "#086a8c", "error": "#f4a29b", "on-error": "#4d0f0a", "error-container": "#7a1810", "on-error-container": "#fde3e1", "warning-container": "#6b4a07", "on-warning-container": "#fdf0d0", "success-container": "#1d5631", "on-success-container": "#dcf3e2", "info-container": "#1b3f73", "on-info-container": "#dde9fb", "inverse-surface": "#dfe5ec", "on-inverse-surface": "#0f1318", "inverse-primary": "#086a8c", "focus-ring": "#a9ebff", "scrim": "#090c10", "holo-1": "#6fdcff", "holo-2": "#6fdcff", "holo-3": "#6fdcff"}}, "font": {"display": {"family": "Barlow Semi Condensed", "fallback": "system-ui, sans-serif", "google": "Barlow Semi Condensed:wght@500;600"}, "body": {"family": "Barlow", "fallback": "system-ui, sans-serif", "google": "Barlow:wght@400;500;600"}, "mono": {"family": "JetBrains Mono", "fallback": "ui-monospace, monospace", "google": "JetBrains Mono:wght@400;500"}}, "type": {"display": {"font": "display", "size": 60, "line": 60, "weight": 600, "tracking": -0.5}, "headline": {"font": "display", "size": 34, "line": 40, "weight": 600, "tracking": 0}, "title": {"font": "body", "size": 20, "line": 28, "weight": 600}, "title-sm": {"font": "body", "size": 16, "line": 24, "weight": 600}, "body": {"font": "body", "size": 17, "line": 28, "weight": 400}, "body-sm": {"font": "body", "size": 15, "line": 24, "weight": 400}, "label": {"font": "mono", "size": 12, "line": 16, "weight": 500, "tracking": 1.6}, "caption": {"font": "mono", "size": 12, "line": 16, "weight": 400, "tracking": 0.2}}, "space": {"1": 4, "2": 8, "3": 12, "4": 16, "5": 20, "6": 24, "8": 32, "10": 40, "12": 48, "16": 64, "20": 80, "24": 96}, "radius": {"sm": 2, "md": 3, "lg": 4, "full": 9999}, "size": {"control": 44, "touch": 44}, "elevation": {"dark": {"1": "0 1px 2px rgba(0,0,0,.5)", "2": "0 8px 24px rgba(0,0,0,.45)", "3": "0 24px 64px rgba(0,0,0,.6)"}}, "icons": {"set": "lucide", "version": "0.460.0", "stroke": 1.5}, "contrast": [{"theme": "dark", "fg": "on-surface", "bg": "background", "use": "text", "fgHex": "#dfe5ec", "bgHex": "#090c10", "ratio": 15.45, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface", "bg": "surface", "use": "text", "fgHex": "#dfe5ec", "bgHex": "#0f1318", "ratio": 14.7, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface", "bg": "surface-container", "use": "text", "fgHex": "#dfe5ec", "bgHex": "#151a21", "ratio": 13.78, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface", "bg": "surface-container-high", "use": "text", "fgHex": "#dfe5ec", "bgHex": "#1b2028", "ratio": 12.9, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface-variant", "bg": "background", "use": "text", "fgHex": "#9aa6b3", "bgHex": "#090c10", "ratio": 7.91, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface-variant", "bg": "surface", "use": "text", "fgHex": "#9aa6b3", "bgHex": "#0f1318", "ratio": 7.53, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface-variant", "bg": "surface-container", "use": "text", "fgHex": "#9aa6b3", "bgHex": "#151a21", "ratio": 7.06, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-surface-variant", "bg": "surface-container-high", "use": "text", "fgHex": "#9aa6b3", "bgHex": "#1b2028", "ratio": 6.6, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "primary", "bg": "background", "use": "text", "fgHex": "#6fdcff", "bgHex": "#090c10", "ratio": 12.46, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "primary", "bg": "surface", "use": "text", "fgHex": "#6fdcff", "bgHex": "#0f1318", "ratio": 11.86, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "primary", "bg": "surface-container", "use": "text", "fgHex": "#6fdcff", "bgHex": "#151a21", "ratio": 11.12, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "error", "bg": "background", "use": "text", "fgHex": "#f4a29b", "bgHex": "#090c10", "ratio": 9.79, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "error", "bg": "surface", "use": "text", "fgHex": "#f4a29b", "bgHex": "#0f1318", "ratio": 9.31, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "error", "bg": "surface-container", "use": "text", "fgHex": "#f4a29b", "bgHex": "#151a21", "ratio": 8.73, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "outline", "bg": "background", "use": "ui", "fgHex": "#5f6b78", "bgHex": "#090c10", "ratio": 3.6, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "outline", "bg": "surface", "use": "ui", "fgHex": "#5f6b78", "bgHex": "#0f1318", "ratio": 3.43, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "outline", "bg": "surface-container", "use": "ui", "fgHex": "#5f6b78", "bgHex": "#151a21", "ratio": 3.21, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "outline", "bg": "surface-container-high", "use": "ui", "fgHex": "#5f6b78", "bgHex": "#1b2028", "ratio": 3.01, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "focus-ring", "bg": "background", "use": "ui", "fgHex": "#a9ebff", "bgHex": "#090c10", "ratio": 14.94, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "focus-ring", "bg": "surface", "use": "ui", "fgHex": "#a9ebff", "bgHex": "#0f1318", "ratio": 14.21, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "focus-ring", "bg": "surface-container", "use": "ui", "fgHex": "#a9ebff", "bgHex": "#151a21", "ratio": 13.33, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "focus-ring", "bg": "surface-container-high", "use": "ui", "fgHex": "#a9ebff", "bgHex": "#1b2028", "ratio": 12.47, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "inverse-primary", "bg": "inverse-surface", "use": "text", "fgHex": "#086a8c", "bgHex": "#dfe5ec", "ratio": 4.8, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-background", "bg": "background", "use": "text", "fgHex": "#dfe5ec", "bgHex": "#090c10", "ratio": 15.45, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-primary", "bg": "primary", "use": "text", "fgHex": "#053546", "bgHex": "#6fdcff", "ratio": 8.33, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-primary-container", "bg": "primary-container", "use": "text", "fgHex": "#d9f6ff", "bgHex": "#07506a", "ratio": 7.86, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-error", "bg": "error", "use": "text", "fgHex": "#4d0f0a", "bgHex": "#f4a29b", "ratio": 7.55, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-error-container", "bg": "error-container", "use": "text", "fgHex": "#fde3e1", "bgHex": "#7a1810", "ratio": 8.78, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-warning-container", "bg": "warning-container", "use": "text", "fgHex": "#fdf0d0", "bgHex": "#6b4a07", "ratio": 7.11, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-success-container", "bg": "success-container", "use": "text", "fgHex": "#dcf3e2", "bgHex": "#1d5631", "ratio": 7.4, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-info-container", "bg": "info-container", "use": "text", "fgHex": "#dde9fb", "bgHex": "#1b3f73", "ratio": 8.54, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "on-inverse-surface", "bg": "inverse-surface", "use": "text", "fgHex": "#0f1318", "bgHex": "#dfe5ec", "ratio": 14.7, "required": 4.5, "pass": true}, {"theme": "dark", "fg": "signal", "bg": "background", "use": "ui", "fgHex": "#3cc8f5", "bgHex": "#090c10", "ratio": 10.05, "required": 3.0, "pass": true}, {"theme": "dark", "fg": "signal", "bg": "surface", "use": "ui", "fgHex": "#3cc8f5", "bgHex": "#0f1318", "ratio": 9.56, "required": 3.0, "pass": true}]}</script>
+<meta name="description" content="Open-source retrieval system that answers why a codebase is the way it is, citing the pull request, issue or commit where each decision was made.">
+<meta property="og:title" content="AskBaquiano · Ask why the code is the way it is">
+<meta property="og:description" content="Answers “why” questions about a codebase from its PRs, issues and commits, with a citation for every claim. Open source, MIT.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://askbaquiano.renatojobal.com/">
+<script>document.documentElement.dataset.theme = "dark";</script>
+<style>/* AskBaquiano landing · direction A "Telemetry". Tokens only: every color is a --color-* role. */
+html, body { margin: 0; background: var(--color-background); }
+.page { background: var(--color-background); color: var(--color-on-background); font: var(--type-body); min-height: 100vh; overflow-x: clip; }
+.page *, .page *::before, .page *::after { box-sizing: border-box; }
+.page a { color: inherit; }
+.page :focus-visible { outline: 2px solid var(--color-focus-ring); outline-offset: 3px; border-radius: var(--radius-sm); }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, var(--space-4)); }
+.band { padding: var(--space-24) 0; border-top: 1px solid var(--color-outline-variant); scroll-margin-top: 72px; }
+.label { font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: uppercase; color: var(--color-on-surface-variant); margin: 0; }
+.label .sig, .sig { color: var(--color-primary); }
+h1, h2, h3 { margin: 0; color: var(--color-on-background); text-wrap: balance; }
+h2 { font: var(--type-headline); letter-spacing: var(--type-headline-tracking); text-transform: uppercase; margin: var(--space-3) 0 var(--space-4); max-width: 24ch; }
+h3 { font: var(--type-title-sm); }
+p { margin: 0 0 var(--space-4); max-width: 68ch; }
+.lead { color: var(--color-on-surface-variant); font: var(--type-body); }
+code { font: 500 0.9em var(--font-mono); color: var(--color-on-surface); }
+
+/* Buttons */
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--size-control); padding: 0 var(--space-5); border-radius: var(--radius-full); font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: uppercase; text-decoration: none; cursor: pointer; border: 0; background: var(--color-primary); color: var(--color-on-primary); }
+.btn:hover { background: var(--color-focus-ring); }
+.btn.ghost { background: transparent; color: var(--color-primary); box-shadow: inset 0 0 0 1px var(--color-outline); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--color-primary); }
+.btn.text { background: transparent; color: var(--color-primary); padding: 0 var(--space-2); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.ico { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Top bar */
+.top { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--color-background) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--color-outline-variant); }
+.top .wrap { display: flex; align-items: center; gap: var(--space-6); min-height: 64px; }
+.logo { display: inline-flex; align-items: center; gap: var(--space-2); font: var(--type-title-sm); text-decoration: none; }
+.logo svg { width: 22px; height: 22px; }
+.logo path { fill: none; stroke: var(--color-signal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.top nav { display: flex; gap: var(--space-6); margin-left: auto; }
+.top nav a { font: var(--type-body-sm); color: var(--color-on-surface-variant); text-decoration: none; min-height: var(--size-touch); display: inline-flex; align-items: center; }
+.top nav a:hover { color: var(--color-on-background); }
+
+/* Hero */
+.hero { padding: var(--space-20) 0 var(--space-24); position: relative; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 40%; height: 70%; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-signal-dim) 22%, transparent), transparent); pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+@keyframes drift { to { transform: translate(-6%, 4%) scale(1.08); } }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-12); align-items: start; position: relative; }
+.hero h1 { font: var(--type-display); letter-spacing: var(--type-display-tracking); text-transform: uppercase; margin: var(--space-4) 0 var(--space-5); }
+.hero .lead { max-width: 44ch; margin-bottom: var(--space-6); }
+.cta { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-10); }
+.figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--color-outline-variant); }
+.figs div { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-4) var(--space-4) var(--space-4) 0; border-bottom: 1px solid var(--color-outline-variant); }
+.figs div:nth-child(odd) { border-right: 1px solid var(--color-outline-variant); }
+.figs div:nth-child(even) { padding-left: var(--space-4); }
+.figs dd { margin: 0; font: var(--type-headline); letter-spacing: var(--type-headline-tracking); font-variant-numeric: tabular-nums; color: var(--color-on-background); }
+.figs dt { order: 2; font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: uppercase; color: var(--color-on-surface-variant); }
+.side { display: flex; flex-direction: column; gap: var(--space-5); min-width: 0; }
+.frame { position: relative; padding: var(--space-4); }
+.frame::before, .frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid var(--color-signal); }
+.frame::before { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.frame::after { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+.map { display: block; width: 100%; height: auto; }
+.map.v { display: none; max-width: 360px; margin: 0 auto; }
+
+/* Diagram vocabulary */
+.m-node { fill: var(--color-surface-container); stroke: var(--color-outline); stroke-width: 1; }
+.m-node.hot { stroke: var(--color-signal); stroke-width: 1.5; }
+.m-store { fill: var(--color-surface-container-high); stroke: var(--color-signal); stroke-width: 1.5; }
+.m-edge { fill: none; stroke: var(--color-outline); stroke-width: 1.2; }
+.m-edge.q { stroke: var(--color-signal-dim); stroke-dasharray: 4 4; }
+.m-t { fill: var(--color-on-surface); font: 600 12px var(--font-mono); letter-spacing: .08em; }
+.m-s { fill: var(--color-on-surface-variant); font: 400 10px var(--font-mono); }
+.m-lane { fill: var(--color-on-surface-variant); font: 500 10px var(--font-mono); letter-spacing: .16em; }
+.m-pulse { fill: var(--color-signal); }
+.m-ring { fill: none; stroke: var(--color-signal); stroke-width: 1; opacity: .5; }
+
+/* Console */
+.console { background: var(--color-surface); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-lg); padding: var(--space-5); }
+.console-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-3); margin-bottom: var(--space-3); }
+.console .q { font: var(--type-title-sm); color: var(--color-on-surface); margin: 0 0 var(--space-2); }
+.console .a { font: var(--type-body-sm); color: var(--color-on-surface-variant); margin: 0 0 var(--space-3); max-width: none; }
+.console .a b { color: var(--color-on-surface); font-weight: 600; }
+.console .src { font: var(--type-caption); color: var(--color-on-surface-variant); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); border-top: 1px solid var(--color-outline-variant); padding-top: var(--space-3); margin: 0; max-width: none; }
+.console .src a { color: var(--color-primary); text-decoration: none; }
+.console .src a:hover { text-decoration: underline; }
+.cite { display: inline-block; font: 500 11px/1 var(--font-mono); color: var(--color-on-primary); background: var(--color-primary); border-radius: var(--radius-sm); padding: 2px 5px; margin: 0 1px; vertical-align: 2px; text-decoration: none; }
+
+/* Sequence + ingest diagrams */
+.scroll { overflow-x: auto; }
+.diagram { margin: var(--space-8) 0 0; }
+.diagram svg { display: block; width: 100%; height: auto; }
+.seq { min-width: 960px; }
+.ing { min-width: 880px; }
+.s-lane { stroke: var(--color-outline-variant); stroke-width: 1; stroke-dasharray: 4 5; }
+.s-box { fill: var(--color-surface-container); stroke: var(--color-outline); stroke-width: 1; }
+.s-box.api { stroke: var(--color-signal); stroke-width: 1.5; }
+.s-bar { fill: color-mix(in srgb, var(--color-signal) 16%, transparent); stroke: var(--color-signal); stroke-width: 1; }
+.s-req { stroke: var(--color-primary); stroke-width: 1.8; }
+.s-ret { stroke: var(--color-on-surface-variant); stroke-width: 1.3; stroke-dasharray: 6 4; }
+.s-hot { stroke: var(--color-primary); stroke-width: 2.2; stroke-dasharray: 6 4; }
+.s-par { fill: none; stroke: var(--color-outline); stroke-dasharray: 3 4; }
+.s-t { fill: var(--color-on-surface); font: 600 13px var(--font-body); }
+.s-sub { fill: var(--color-on-surface-variant); font: 400 12px var(--font-mono); }
+.s-lab { fill: var(--color-primary); font: 500 12px var(--font-mono); }
+.s-lab.ret { fill: var(--color-on-surface-variant); }
+.s-lab.hot { fill: var(--color-primary); font-weight: 600; }
+.s-note { fill: var(--color-on-surface-variant); font: 400 11px var(--font-mono); letter-spacing: .06em; }
+.arrow-req { fill: var(--color-primary); } .arrow-ret { fill: var(--color-on-surface-variant); }
+.hint { font: var(--type-caption); color: var(--color-on-surface-variant); margin-top: var(--space-2); display: none; }
+figcaption { font: var(--type-body-sm); color: var(--color-on-surface-variant); margin-top: var(--space-4); max-width: 80ch; }
+
+/* Steps */
+.steps { list-style: none; margin: var(--space-10) 0 0; padding: 0; }
+.steps li { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--space-5); padding: var(--space-5) 0; border-top: 1px solid var(--color-outline-variant); }
+.steps .n { font: var(--type-label); letter-spacing: var(--type-label-tracking); color: var(--color-primary); padding-top: 3px; }
+.steps li.hot .n::after { content: " ●"; }
+.steps h3 { margin-bottom: var(--space-1); }
+.steps p { font: var(--type-body-sm); color: var(--color-on-surface-variant); margin: 0; }
+.payload { font: var(--type-caption); color: var(--color-on-surface); background: var(--color-surface); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-md); padding: var(--space-3); overflow-wrap: anywhere; align-self: start; }
+
+/* Panels (stores, decisions) */
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: var(--space-6); margin-top: var(--space-10); }
+.panel { border-top: 1px solid var(--color-signal); padding-top: var(--space-5); min-width: 0; }
+.panel h3 { font: var(--type-title); margin: var(--space-2) 0; }
+.panel p { font: var(--type-body-sm); color: var(--color-on-surface-variant); }
+.panel pre, .term pre { font: var(--type-caption); color: var(--color-on-surface); background: var(--color-surface); border: 1px solid var(--color-outline-variant); border-radius: var(--radius-md); padding: var(--space-4); margin: 0; overflow-x: auto; white-space: pre; }
+
+/* Results */
+.bars { margin-top: var(--space-10); max-width: 920px; }
+.bar { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 72px; gap: var(--space-4); align-items: center; padding: var(--space-3) 0; border-bottom: 1px solid var(--color-outline-variant); }
+.bar span { font: var(--type-body-sm); }
+.bar b { font: var(--type-title); text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 6px; background: var(--color-surface-container-high); position: relative; }
+.fill { position: absolute; inset: 0 auto 0 0; background: var(--color-outline); }
+.bar.final .fill { background: var(--color-signal); }
+.bar.final b { color: var(--color-primary); }
+.ticks { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr) 72px; gap: var(--space-4); }
+.ticks div { display: flex; justify-content: space-between; font: var(--type-caption); color: var(--color-on-surface-variant); padding-top: var(--space-2); }
+.note { border-left: 2px solid var(--color-primary); padding: var(--space-1) 0 var(--space-1) var(--space-4); margin-top: var(--space-8); font: var(--type-body-sm); color: var(--color-on-surface-variant); }
+.note b { color: var(--color-on-surface); }
+
+/* Run it */
+.term { margin-top: var(--space-8); position: relative; max-width: 920px; }
+.term .bar-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-2); }
+.copy { font: var(--type-label); letter-spacing: var(--type-label-tracking); text-transform: uppercase; color: var(--color-primary); background: transparent; border: 1px solid var(--color-outline); border-radius: var(--radius-sm); min-height: 36px; padding: 0 var(--space-3); cursor: pointer; }
+.term .c { color: var(--color-on-surface-variant); }
+footer { border-top: 1px solid var(--color-outline-variant); padding: var(--space-12) 0; }
+footer p { font: var(--type-body-sm); color: var(--color-on-surface-variant); }
+
+@media (max-width: 900px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-10); }
+  .map.h { display: none; } .map.v { display: block; }
+  .hint { display: block; }
+  .steps li { grid-template-columns: 40px minmax(0, 1fr); }
+  .steps .payload { grid-column: 2; }
+}
+@media (max-width: 640px) {
+  .top nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .hero { padding-top: var(--space-10); }
+  .hero h1 { font-size: 40px; line-height: 42px; }
+  .figs dd { font-size: 26px; line-height: 32px; }
+  .band { padding: var(--space-16) 0; }
+  h2 { font-size: 28px; line-height: 32px; }
+  .bar, .ticks { grid-template-columns: minmax(0, 1fr) 64px; }
+  .bar .track { grid-column: 1 / -1; grid-row: 2; }
+  .ticks { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-pulse, .m-ring { display: none; }
+  .hero::before { animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+<div class="page" data-theme="dark">
+
+<header class="top"><div class="wrap">
+<a class="logo" href="#top" aria-label="AskBaquiano, back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 12 4l7 15M8 13h8"/></svg>AskBaquiano</a>
+<nav aria-label="Sections"><a href="#question">How it works</a><a href="#results">Results</a><a href="#run">Run it</a></nav>
+<a class="btn ghost" href="https://github.com/renatojobal/askbaquiano"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>GitHub</a>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<p class="label">T+00:00 · <span class="sig">Open source · RAG for code history</span></p>
+<h1>Ask why the code is the way it is.</h1>
+<p class="lead">Answers from the code, pull requests, issues and commits, with a citation for every claim. When the reason was never written down, it says so.</p>
+<div class="cta"><a class="btn" href="https://github.com/renatojobal/askbaquiano"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>View the source</a><a class="btn text" href="#question">How it works<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></div>
+<dl class="figs">
+<div><dt>Pass@1 · SQLDelight</dt><dd>98.3%</dd></div>
+<div><dt>Quotes found verbatim</dt><dd>474/474</dd></div>
+<div><dt>Trap questions honest</dt><dd>6/6</dd></div>
+<div><dt>Per answer</dt><dd>$0.06</dd></div>
+</dl>
+</div>
+<div class="side">
+<div class="frame"><svg class="map h" viewBox="0 0 660 360" role="img" aria-label="System map. Ingest, once: repository, chunk, enrich, index, into Postgres with Qdrant and Elasticsearch. Question, every time: search, rerank, Claude, cited answer, reading from the stores.">
+<text class="m-lane" x="20" y="34">INGEST · ONCE</text><text class="m-lane" x="20" y="264">QUESTION · EVERY TIME</text>
+<path id="h1" class="m-edge" d="M132 73H168"/><path id="h2" class="m-edge" d="M280 73H316"/><path id="h3" class="m-edge" d="M428 73H464"/><path id="h4" class="m-edge" d="M520 96V160"/><path id="h5" class="m-edge q" d="M464 186H330V280"/><path id="h6" class="m-edge" d="M132 303H168"/><path id="h7" class="m-edge" d="M280 303H316"/><path id="h8" class="m-edge" d="M428 303H464"/><path id="h9" class="m-edge" d="M576 303H598"/>
+<rect class="m-node" x="20" y="50" width="112" height="46" rx="3"/><text class="m-t" x="32" y="70">REPO</text><text class="m-s" x="32" y="85">PRs · issues</text><rect class="m-node" x="168" y="50" width="112" height="46" rx="3"/><text class="m-t" x="180" y="70">CHUNK</text><text class="m-s" x="180" y="85">tree-sitter</text><rect class="m-node" x="316" y="50" width="112" height="46" rx="3"/><text class="m-t" x="328" y="70">ENRICH</text><text class="m-s" x="328" y="85">Sonnet · Opus</text><rect class="m-node" x="464" y="50" width="112" height="46" rx="3"/><text class="m-t" x="476" y="70">INDEX</text><text class="m-s" x="476" y="85">voyage-code-4</text>
+<rect class="m-store" x="464" y="162" width="176" height="50" rx="3"/><text class="m-t" x="478" y="183">POSTGRES</text><text class="m-s" x="478" y="199">+ Qdrant · Elasticsearch</text>
+<circle class="m-ring" cx="552" cy="187" r="34"><animate attributeName="r" values="28;44;28" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.2s" repeatCount="indefinite"/></circle>
+<rect class="m-node" x="20" y="280" width="112" height="46" rx="3"/><text class="m-t" x="32" y="300">QUESTION</text><text class="m-s" x="32" y="315">why …?</text><rect class="m-node hot" x="168" y="280" width="112" height="46" rx="3"/><text class="m-t" x="180" y="300">SEARCH</text><text class="m-s" x="180" y="315">vector + BM25</text><rect class="m-node hot" x="316" y="280" width="112" height="46" rx="3"/><text class="m-t" x="328" y="300">RERANK</text><text class="m-s" x="328" y="315">Cohere 40→10</text><rect class="m-node hot" x="464" y="280" width="112" height="46" rx="3"/><text class="m-t" x="476" y="300">CLAUDE</text><text class="m-s" x="476" y="315">Opus · cites [n]</text>
+<text class="m-s" x="604" y="300">cited</text><text class="m-s" x="604" y="313">answer</text>
+<circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.35s" repeatCount="indefinite"><mpath href="#h1"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.70s" repeatCount="indefinite"><mpath href="#h2"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.05s" repeatCount="indefinite"><mpath href="#h3"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.40s" repeatCount="indefinite"><mpath href="#h4"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="1.75s" repeatCount="indefinite"><mpath href="#h5"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="2.10s" repeatCount="indefinite"><mpath href="#h6"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.05s" repeatCount="indefinite"><mpath href="#h7"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.40s" repeatCount="indefinite"><mpath href="#h8"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.75s" repeatCount="indefinite"><mpath href="#h9"/></animateMotion></circle>
+</svg><svg class="map v" viewBox="0 0 300 610" role="img" aria-label="System map. Ingest, once: repository, chunk, enrich, index, into Postgres with Qdrant and Elasticsearch. Question, every time: search, rerank, Claude, cited answer.">
+<text class="m-lane" x="96" y="24">INGEST · ONCE</text>
+<path id="v1" class="m-edge" d="M184.0 82V100"/><path id="v2" class="m-edge" d="M184.0 146V164"/><path id="v3" class="m-edge" d="M184.0 210V228"/><path id="v4" class="m-edge" d="M184.0 274V296"/><path id="v5" class="m-edge q" d="M184.0 346V384"/><path id="v6" class="m-edge" d="M80 407H96"/><path id="v7" class="m-edge" d="M184.0 430V448"/><path id="v8" class="m-edge" d="M184.0 494V512"/><path id="v9" class="m-edge" d="M184.0 558V580"/>
+<rect class="m-node" x="96" y="36" width="176" height="46" rx="3"/><text class="m-t" x="108" y="56">REPO</text><text class="m-s" x="108" y="71">PRs · issues</text><rect class="m-node" x="96" y="100" width="176" height="46" rx="3"/><text class="m-t" x="108" y="120">CHUNK</text><text class="m-s" x="108" y="135">tree-sitter</text><rect class="m-node" x="96" y="164" width="176" height="46" rx="3"/><text class="m-t" x="108" y="184">ENRICH</text><text class="m-s" x="108" y="199">Sonnet · Opus</text><rect class="m-node" x="96" y="228" width="176" height="46" rx="3"/><text class="m-t" x="108" y="248">INDEX</text><text class="m-s" x="108" y="263">voyage-code-4</text>
+<rect class="m-store" x="96" y="296" width="176" height="50" rx="3"/><text class="m-t" x="108" y="317">POSTGRES</text><text class="m-s" x="108" y="333">+ Qdrant · Elasticsearch</text>
+<circle class="m-ring" cx="184.0" cy="321" r="34"><animate attributeName="r" values="28;44;28" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.2s" repeatCount="indefinite"/></circle>
+<text class="m-lane" x="96" y="372">QUESTION · EVERY TIME</text>
+<rect class="m-node" x="8" y="386" width="72" height="42" rx="3"/><text class="m-t" x="16" y="404">ASK</text><text class="m-s" x="16" y="418">why …?</text>
+<rect class="m-node hot" x="96" y="384" width="176" height="46" rx="3"/><text class="m-t" x="108" y="404">SEARCH</text><text class="m-s" x="108" y="419">vector + BM25</text><rect class="m-node hot" x="96" y="448" width="176" height="46" rx="3"/><text class="m-t" x="108" y="468">RERANK</text><text class="m-s" x="108" y="483">Cohere 40→10</text><rect class="m-node hot" x="96" y="512" width="176" height="46" rx="3"/><text class="m-t" x="108" y="532">CLAUDE</text><text class="m-s" x="108" y="547">Opus · cites [n]</text>
+<text class="m-s" x="96" y="598">→ cited answer</text>
+<circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.35s" repeatCount="indefinite"><mpath href="#v1"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.70s" repeatCount="indefinite"><mpath href="#v2"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.05s" repeatCount="indefinite"><mpath href="#v3"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.40s" repeatCount="indefinite"><mpath href="#v4"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="1.75s" repeatCount="indefinite"><mpath href="#v5"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="2.10s" repeatCount="indefinite"><mpath href="#v6"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.05s" repeatCount="indefinite"><mpath href="#v7"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.40s" repeatCount="indefinite"><mpath href="#v8"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.75s" repeatCount="indefinite"><mpath href="#v9"/></animateMotion></circle>
+</svg></div>
+<div class="console" aria-label="A real answer">
+<div class="console-head"><span class="label">Query · sqldelight</span><span class="label sig">● 2.1 s search · 10.1 s answer</span></div>
+<p class="q">Why does the compiler still expand <code>SELECT *</code> into explicit columns by default?</p>
+<p class="a"><b>For backward compatibility.</b> The compiler has rewritten <code>SELECT *</code> since PR #5054 (2.0.2); existing schemas rely on it, so a false default would break them <a class="cite" href="https://github.com/sqldelight/sqldelight/pull/5813">1</a><a class="cite" href="https://github.com/sqldelight/sqldelight/pull/5813">3</a>. PR #5813 added the <code>expandSelectStar</code> flag, default true: a compromise, not the preferred design, since the author said SQLDelight shouldn’t rewrite user SQL <a class="cite" href="https://github.com/sqldelight/sqldelight/pull/5813">1</a>.</p>
+<p class="src"><a href="https://github.com/sqldelight/sqldelight/pull/5813">[1][3] PR #5813 · 2026-03-10</a><span>[6] docs/common/gradle.md</span><a href="https://github.com/sqldelight/sqldelight/pull/6156">[10] PR #6156</a></p>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="question"><div class="wrap">
+<p class="label"><span class="sig">Trace</span> · flow 2 · every question</p>
+<h2>The path of one question, top to bottom</h2>
+<p class="lead">Each column is a component and each arrow a message between them; time runs downward. Solid arrows are requests, dashed ones replies. The bold dashed arrow is the moment the enriched chunks arrive, from Postgres, because the two search engines only return ids.</p>
+<figure class="diagram"><div class="scroll"><svg class="seq" viewBox="0 0 1200 870" role="img" aria-label="Sequence diagram of one question: the API embeds it with Voyage, searches Qdrant and Elasticsearch in parallel, fuses the rankings, reads the chunk rows and linked decision records from Postgres, has Cohere rerank 40 candidates to 10, sends the sources to the browser, lets Claude write the cited answer, streams it, and logs it in Postgres.">
+<defs><marker id="sq-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow-req" d="M0 0L10 5L0 10z"/></marker><marker id="sq-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow-ret" d="M0 0L10 5L0 10z"/></marker></defs>
+<line class="s-lane" x1="72" y1="78" x2="72" y2="856"/>
+<rect class="s-box" x="10" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="72" y="43" text-anchor="middle">You</text><text class="s-sub" x="72" y="62" text-anchor="middle">chat page</text>
+<line class="s-lane" x1="223" y1="78" x2="223" y2="856"/>
+<rect class="s-box api" x="161" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="223" y="43" text-anchor="middle">API</text><text class="s-sub" x="223" y="62" text-anchor="middle">FastAPI</text>
+<line class="s-lane" x1="374" y1="78" x2="374" y2="856"/>
+<rect class="s-box" x="312" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="374" y="43" text-anchor="middle">Voyage AI</text><text class="s-sub" x="374" y="62" text-anchor="middle">embeddings</text>
+<line class="s-lane" x1="525" y1="78" x2="525" y2="856"/>
+<rect class="s-box" x="463" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="525" y="43" text-anchor="middle">Qdrant</text><text class="s-sub" x="525" y="62" text-anchor="middle">vectors</text>
+<line class="s-lane" x1="676" y1="78" x2="676" y2="856"/>
+<rect class="s-box" x="614" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="676" y="43" text-anchor="middle">Elasticsearch</text><text class="s-sub" x="676" y="62" text-anchor="middle">BM25</text>
+<line class="s-lane" x1="827" y1="78" x2="827" y2="856"/>
+<rect class="s-box" x="765" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="827" y="43" text-anchor="middle">Postgres</text><text class="s-sub" x="827" y="62" text-anchor="middle">chunks + logs</text>
+<line class="s-lane" x1="978" y1="78" x2="978" y2="856"/>
+<rect class="s-box" x="916" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="978" y="43" text-anchor="middle">Cohere</text><text class="s-sub" x="978" y="62" text-anchor="middle">rerank</text>
+<line class="s-lane" x1="1129" y1="78" x2="1129" y2="856"/>
+<rect class="s-box" x="1067" y="18" width="124" height="58" rx="3"/>
+<text class="s-t" x="1129" y="43" text-anchor="middle">Claude</text><text class="s-sub" x="1129" y="62" text-anchor="middle">Opus 5.5</text>
+<rect class="s-bar" x="217" y="122" width="12" height="664" rx="2"/>
+<rect class="s-par" x="237" y="238" width="479" height="122" rx="3"/>
+<text class="s-note" x="722" y="256">IN PARALLEL</text>
+<text class="s-note" x="241" y="596">SEARCH ≈ 1–2 S</text>
+<text class="s-note" x="241" y="718">ANSWER ≈ 5–11 S</text>
+<line class="s-req" x1="72" y1="128" x2="215" y2="128" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="82" y="121">1 question</text>
+<line class="s-req" x1="229" y1="178" x2="372" y2="178" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="171">2 question text</text>
+<line class="s-ret" x1="374" y1="208" x2="231" y2="208" marker-end="url(#sq-r)"/>
+<text class="s-lab ret" x="243" y="201">vector of 1,024 numbers</text>
+<line class="s-req" x1="229" y1="256" x2="523" y2="256" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="249">3a vector, top 50</text>
+<line class="s-req" x1="229" y1="278" x2="674" y2="278" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="271">3b text, top 50</text>
+<line class="s-ret" x1="525" y1="318" x2="231" y2="318" marker-end="url(#sq-r)"/>
+<text class="s-lab ret" x="243" y="311">50 ids + scores</text>
+<line class="s-ret" x1="676" y1="346" x2="231" y2="346" marker-end="url(#sq-r)"/>
+<text class="s-lab ret" x="243" y="339">50 ids + scores</text>
+<path class="s-req" fill="none" d="M229 380 h44 v28 h-40" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="283" y="399">4 RRF fusion, BM25 at 0.25</text>
+<line class="s-req" x1="229" y1="446" x2="825" y2="446" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="439">5 rows of the top 40 + PRs linked to the code</text>
+<line class="s-hot" x1="827" y1="478" x2="231" y2="478" marker-end="url(#sq-a)"/>
+<text class="s-lab hot" x="243" y="471">chunks: header + context + text + decision records</text>
+<line class="s-req" x1="229" y1="528" x2="976" y2="528" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="521">6 question + 40 candidates</text>
+<line class="s-ret" x1="978" y1="558" x2="231" y2="558" marker-end="url(#sq-r)"/>
+<text class="s-lab ret" x="243" y="551">top 10 + scores</text>
+<line class="s-req" x1="217" y1="604" x2="74" y2="604" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="86" y="597">7 SSE: sources</text>
+<line class="s-req" x1="229" y1="650" x2="1127" y2="650" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="643">8 question + 10 numbered sources</text>
+<line class="s-ret" x1="1129" y1="680" x2="231" y2="680" marker-end="url(#sq-r)"/>
+<text class="s-lab ret" x="243" y="673">answer streamed with [n] citations</text>
+<line class="s-req" x1="217" y1="726" x2="74" y2="726" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="86" y="719">9 SSE: delta … done</text>
+<line class="s-req" x1="229" y1="776" x2="825" y2="776" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="239" y="769">10 INSERT INTO logs</text>
+<line class="s-req" x1="72" y1="830" x2="215" y2="830" marker-end="url(#sq-a)"/>
+<text class="s-lab" x="82" y="823">11 rating, later</text>
+</svg></div><p class="hint">Swipe the diagram sideways.</p></figure>
+<ol class="steps"><li class=""><span class="n">01</span><div><h3>You ask</h3><p>The chat page POSTs the question; behind a deploy the API also checks a bearer token.</p></div><div class="payload">{ &quot;question&quot;: &quot;Why does the compiler still expand SELECT *?&quot; }</div></li><li class=""><span class="n">02</span><div><h3>The question becomes a vector</h3><p>Voyage, same model as the chunks, asked for a query vector so both land in the same space.</p></div><div class="payload">&quot;Why does the compiler…&quot; → [0.018, -0.041, …]  (1,024 numbers)</div></li><li class=""><span class="n">03</span><div><h3>Two searches at once</h3><p>Qdrant by meaning, Elasticsearch by words with BM25. Identifiers are split (expandSelectStar → expand, select, star); context and symbols weigh double.</p></div><div class="payload">50 + 50 × { id, score }</div></li><li class=""><span class="n">04</span><div><h3>Fuse the rankings</h3><p>Reciprocal Rank Fusion: a chunk high in both lists wins. BM25 counts at 0.25 of the vector weight, the setting that measured best.</p></div><div class="payload">100 results → one ranked list</div></li><li class="hot"><span class="n">05</span><div><h3>The enriched chunks arrive</h3><p>Rows for the top 40 from Postgres. For the top 20 code and doc chunks, also the decision records of the PRs that last touched those lines.</p></div><div class="payload">{ type, key, header, context, text, date, url, links: { prs, issues, commits } }</div></li><li class=""><span class="n">06</span><div><h3>Rerank</h3><p>A Cohere cross-encoder reads the question next to each candidate and keeps the 10 most relevant.</p></div><div class="payload">40 candidates → the 10 best</div></li><li class=""><span class="n">07</span><div><h3>Sources first</h3><p>The browser gets the sources before any answer text, so it can list what was found while the answer streams.</p></div><div class="payload">event: sources → [{ n, label: &quot;PR #5813&quot;, kind, date, url, commits }]</div></li><li class=""><span class="n">08</span><div><h3>Claude writes the answer</h3><p>Numbered sources with type, PR or issue, date and commits. The rules: cite every claim as [n], date each decision, keep inference apart from record, say “not recorded” when nothing states the reason, correct a false premise.</p></div><div class="payload">~9k tokens in → ~1.2k tokens out, streamed</div></li><li class=""><span class="n">09</span><div><h3>You read it as it is written</h3><p>Each piece of text is one server-sent event; the last one carries the log id, cost and timings.</p></div><div class="payload">event: delta { text } … event: done { log_id, citations, usd }</div></li><li class=""><span class="n">10</span><div><h3>A log row</h3><p>After the last word. A question never changes the chunks.</p></div><div class="payload">{ question, answer, sources, cited, model, usage, usd, search_ms, answer_ms }</div></li><li class=""><span class="n">11</span><div><h3>You rate it</h3><p>Yes or no plus a note. Rated answers become the real-world evaluation set.</p></div><div class="payload">POST /api/logs/{id}/rating { rating: 1 | -1, note }</div></li></ol>
+</div></section>
+
+<section class="band" id="ingest"><div class="wrap">
+<p class="label"><span class="sig">Build</span> · flow 1 · once per change</p>
+<h2>Knowledge is built once, then mirrored for search</h2>
+<p class="lead">Each step is a command that writes what the next one reads, and every paid call is cached by content hash, so a rerun only pays for what changed. SQLDelight’s 100 pull requests cost $12, once.</p>
+<figure class="diagram"><div class="scroll"><svg class="ing" viewBox="0 0 1200 340" role="img" aria-label="Ingest pipeline: repository through extract, chunk, enrich with Claude, index with Voyage, into Postgres; Qdrant and Elasticsearch are rebuilt from Postgres.">
+<path id="g1" class="m-edge" d="M152 190H186"/><path id="g2" class="m-edge" d="M318 190H352"/><path id="g3" class="m-edge" d="M484 190H518"/><path id="g4" class="m-edge" d="M650 190H684"/><path id="g5" class="m-edge" d="M816 190H860"/><path id="g6" class="m-edge" d="M584 160V96"/><path id="g7" class="m-edge" d="M750 160V96"/><path id="g8" class="m-edge q" d="M937 220V262"/><path id="g9" class="m-edge q" d="M1089 220V262"/>
+<rect class="m-node" x="20" y="166" width="132" height="46" rx="3"/><text class="m-t" x="32" y="186">REPOSITORY</text><text class="m-s" x="32" y="201">GitHub API + git</text>
+<rect class="m-node" x="186" y="166" width="132" height="46" rx="3"/><text class="m-t" x="198" y="186">EXTRACT</text><text class="m-s" x="198" y="201">raw JSONL, redacted</text>
+<rect class="m-node" x="352" y="166" width="132" height="46" rx="3"/><text class="m-t" x="364" y="186">CHUNK</text><text class="m-s" x="364" y="201">tree-sitter + links</text>
+<rect class="m-node hot" x="518" y="166" width="132" height="46" rx="3"/><text class="m-t" x="530" y="186">ENRICH</text><text class="m-s" x="530" y="201">context + decisions</text>
+<rect class="m-node" x="684" y="166" width="132" height="46" rx="3"/><text class="m-t" x="696" y="186">INDEX</text><text class="m-s" x="696" y="201">voyage-code-4</text>
+<rect class="m-node" x="518" y="50" width="132" height="46" rx="3"/><text class="m-t" x="530" y="70">CLAUDE</text><text class="m-s" x="530" y="85">Sonnet · Opus</text>
+<rect class="m-node" x="684" y="50" width="132" height="46" rx="3"/><text class="m-t" x="696" y="70">VOYAGE</text><text class="m-s" x="696" y="85">1,024-dim vectors</text>
+<rect class="m-store" x="860" y="164" width="300" height="56" rx="3"/><text class="m-t" x="876" y="187">POSTGRES · MASTER COPY</text><text class="m-s" x="876" y="204">text · context · vector · hashes</text>
+<circle class="m-ring" cx="1010" cy="192" r="34"><animate attributeName="r" values="28;44;28" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;0;.55" dur="3.2s" repeatCount="indefinite"/></circle>
+<rect class="m-node" x="872" y="264" width="130" height="46" rx="3"/><text class="m-t" x="884" y="284">QDRANT</text><text class="m-s" x="884" y="299">rebuild · $0</text>
+<rect class="m-node" x="1018" y="264" width="142" height="46" rx="3"/><text class="m-t" x="1030" y="284">ELASTICSEARCH</text><text class="m-s" x="1030" y="299">rebuild · $0</text>
+<text class="m-lane" x="20" y="34">FLOW 1 · INGEST · CACHED BY CONTENT HASH</text>
+<circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.35s" repeatCount="indefinite"><mpath href="#g1"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="0.70s" repeatCount="indefinite"><mpath href="#g2"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.05s" repeatCount="indefinite"><mpath href="#g3"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.40s" repeatCount="indefinite"><mpath href="#g4"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.6s" begin="1.75s" repeatCount="indefinite"><mpath href="#g5"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="2.10s" repeatCount="indefinite"><mpath href="#g6"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.05s" repeatCount="indefinite"><mpath href="#g7"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.40s" repeatCount="indefinite"><mpath href="#g8"/></animateMotion></circle><circle class="m-pulse" r="3"><animateMotion dur="1.2s" begin="0.75s" repeatCount="indefinite"><mpath href="#g9"/></animateMotion></circle>
+</svg></div><p class="hint">Swipe the diagram sideways.</p>
+<figcaption>Postgres is written first; Qdrant and Elasticsearch are copies of it. Changing the embedding model or the BM25 analyzer means a rebuild from Postgres, never paying Claude again.</figcaption></figure>
+</div></section>
+
+<section class="band" id="data"><div class="wrap">
+<p class="label"><span class="sig">Storage</span> · three copies, one truth</p>
+<h2>Where each piece of data lives</h2>
+<p class="lead">Each enriched chunk is stored in three places: Postgres keeps the master copy with its vector; Qdrant and Elasticsearch hold copies built for searching.</p>
+<div class="grid3"><div class="panel"><p class="label">Source of truth + history</p><h3>Postgres</h3><p>chunks keeps what was expensive to make, with its vector, a content hash and one hash per mirror, so a resync only rewrites what changed. logs keeps every answer and rating.</p><pre>chunks
+id           7b0d00f8-c3e5-55b2-…
+type, key    decision, pr-5813-decision
+header       &#x27;PR #5813: Add flag …&#x27;
+context      &#x27;Decision record from …&#x27;
+links        {prs: [5813], commits: [6 shas]}
+embedding    real[1024]
+content_hash · qdrant_hash · es_hash</pre></div><div class="panel"><p class="label">Search by meaning</p><h3>Qdrant</h3><p>One point per chunk: the vector and a payload with every column. Questions ask only for ids, filtered by repository.</p><pre>{
+  &quot;id&quot;: &quot;7b0d00f8-c3e5-55b2-af29-…&quot;,
+  &quot;vector&quot;: [0.012, -0.044, …],
+  &quot;payload&quot;: {
+    &quot;repo&quot;: &quot;sqldelight&quot;,
+    &quot;type&quot;: &quot;decision&quot;,
+    &quot;links&quot;: { &quot;prs&quot;: [5813] }, …
+  }
+}</pre></div><div class="panel"><p class="label">Search by words (BM25)</p><h3>Elasticsearch</h3><p>One document per chunk. A code analyzer splits camelCase and snake_case and stems English, so plain words still reach identifiers.</p><pre>{
+  &quot;type&quot;: &quot;decision&quot;,
+  &quot;header&quot;: &quot;PR #5813: Add flag …&quot;,
+  &quot;context&quot;: &quot;Decision record …&quot;,
+  &quot;text&quot;: &quot;Add opt-out build flag …&quot;
+}
+
+&quot;expandselectstar&quot; → [#7b0d…]
+&quot;expand&quot;           → [#7b0d…, …]</pre></div></div>
+</div></section>
+
+<section class="band" id="results"><div class="wrap">
+<p class="label"><span class="sig">Telemetry</span> · 60 questions · SQLDelight</p>
+<h2>Rerank is the largest single jump</h2>
+<p class="lead">Pass@1 by stage: the share of questions whose first result is a chunk of the right pull request, decision record or issue. Code chunks don’t count: code says what, the PR says why.</p>
+<div class="bars"><div class="bar"><span>Vector only</span><div class="track"><div class="fill" style="width:88.3%"></div></div><b>88.3%</b></div><div class="bar"><span>BM25 only</span><div class="track"><div class="fill" style="width:81.7%"></div></div><b>81.7%</b></div><div class="bar"><span>Fusion</span><div class="track"><div class="fill" style="width:88.3%"></div></div><b>88.3%</b></div><div class="bar"><span>Fusion + rerank</span><div class="track"><div class="fill" style="width:98.3%"></div></div><b>98.3%</b></div><div class="bar final"><span>Fusion + links + rerank</span><div class="track"><div class="fill" style="width:98.3%"></div></div><b>98.3%</b></div><div class="ticks" aria-hidden="true"><span></span><div><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div><span></span></div></div>
+<p class="note"><b>Read with care:</b> Claude Opus wrote the questions from the same decision records that are indexed, with rules against copying their wording, so these scores are optimistic. Trap questions and answers rated by hand are the harder test. On a private app with 63 pull requests, the full pipeline scores 92.1%.</p>
+</div></section>
+
+<section class="band" id="decisions"><div class="wrap">
+<p class="label"><span class="sig">Design</span> · why the answers hold up</p>
+<h2>Six decisions behind trustworthy answers</h2>
+<div class="grid3"><div class="panel"><h3>Decision records, not raw diffs</h3><p>Claude Opus reads each PR with its discussion, issues, commits and diff, and writes the decision, the why, the alternatives and verbatim evidence, labeled explicit or inferred.</p></div><div class="panel"><h3>Contextual Retrieval</h3><p>Every chunk gets one to three sentences of context from Claude Sonnet before it is embedded and indexed, with prompt caching per document.</p></div><div class="panel"><h3>Code knows its history</h3><p>Chunks are exact line ranges from tree-sitter, so git log -L links each one to the PRs that touched it. Code hits bring those decisions along.</p></div><div class="panel"><h3>Hybrid search, measured</h3><p>Vector and BM25 results are fused, then a cross-encoder reranks them. Every stage is scored on its own; BM25’s weight was chosen by measurement.</p></div><div class="panel"><h3>Postgres as the source of truth</h3><p>Text, context and vectors live in one table; the search engines are mirrors that rebuild for free, and paid calls are cached by content hash.</p></div><div class="panel"><h3>Honest by construction</h3><p>A citation per claim, a date per decision, inference kept apart from record, “not recorded” when nothing says why, and false premises corrected.</p></div></div>
+</div></section>
+
+<section class="band" id="run"><div class="wrap">
+<p class="label"><span class="sig">Launch</span> · self-hosted</p>
+<h2>Run it on your own repository</h2>
+<p class="lead">There is no public demo: indexing and answering use your own Anthropic, Voyage and Cohere keys. With Docker and uv:</p>
+<div class="term"><div class="bar-top"><span class="label">Terminal</span><button class="copy" type="button" id="copy">Copy</button></div>
+<pre id="cmds">cp .env.example .env               <span class="c"># three API keys + a Postgres password</span>
+docker compose up -d               <span class="c"># Postgres, Qdrant, Elasticsearch</span>
+uv sync
+uv run python -m askbaquiano.extract --repo sqldelight
+uv run python -m askbaquiano.chunk   --repo sqldelight
+uv run python -m askbaquiano.enrich  --repo sqldelight   <span class="c"># the paid step, ~$12 here</span>
+uv run python -m askbaquiano.index   --repo sqldelight
+uv run uvicorn askbaquiano.api:app  <span class="c"># chat at http://localhost:8000</span></pre></div>
+<div class="cta" style="margin-top:var(--space-8)"><a class="btn" href="https://github.com/renatojobal/askbaquiano"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>Source and self-hosting guide</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>Built by Renato Jobal with Python, FastAPI, Postgres, Qdrant, Elasticsearch, Voyage AI, Cohere and Claude. <i>Baquiano</i>: Latin American Spanish for the guide who knows every trail of a territory. MIT licensed.</p>
+</div></footer>
+</div>
+<script>
+{
+  const b = document.getElementById("copy"), pre = document.getElementById("cmds");
+  b.addEventListener("click", async () => {
+    const text = pre.innerText.split("\n").map(l => l.replace(/\s+#.*$/, "")).join("\n");
+    try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+    catch { b.textContent = "Select and copy"; }
+    setTimeout(() => (b.textContent = "Copy"), 2000);
+  });
+}
+</script>
+</html>

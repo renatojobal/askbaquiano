@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AskBaquiano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FFFFFF;
+  --surface-2: #F6F7F8;
+  --ink: #111418;
+  --ink-2: #3A4149;
+  --ink-3: #6B737C;
+  --ink-4: #9AA1A9;
+  --rule: #E4E7EA;
+  --accent: #1E6B52;          /* one accent: a deep handheld-screen green, spent on citations and the send key */
+  --accent-wash: #E8F1ED;
+  --danger: #A33A2B;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+  --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+  --radius: 4px;
+  --sans: "Inter Tight", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --measure: 68ch;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0D1013; --surface-2: #15191D; --ink: #E8EBEE; --ink-2: #B9C0C7; --ink-3: #8A929B;
+    --ink-4: #5E666E; --rule: #272C32; --accent: #4FB58D; --accent-wash: #15261F; --danger: #E07A6A;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0D1013; --surface-2: #15191D; --ink: #E8EBEE; --ink-2: #B9C0C7; --ink-3: #8A929B;
+  --ink-4: #5E666E; --rule: #272C32; --accent: #4FB58D; --accent-wash: #15261F; --danger: #E07A6A;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 16px/1.6 var(--sans);
+  font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+.mono { font-family: var(--mono); font-size: 13px; }
+.num { font-variant-numeric: tabular-nums; }
+.label { font-size: 11px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+
+/* ---------------------------------------------------------------- frame */
+.page { max-width: 760px; margin: 0 auto; padding: 0 var(--s5); min-height: 100dvh; display: flex; flex-direction: column; }
+header {
+  display: flex; align-items: baseline; gap: var(--s4);
+  padding: var(--s5) 0 var(--s4); border-bottom: 1px solid var(--rule);
+}
+.wordmark { font-weight: 600; letter-spacing: -0.015em; font-size: 16px; }
+.wordmark span { color: var(--ink-3); font-weight: 400; }
+.repo { color: var(--ink-3); }
+header .spacer { flex: 1; }
+.linkish {
+  background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink-3);
+  font-size: 14px; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px;
+}
+.linkish:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+.token-row { display: none; gap: var(--s2); align-items: center; padding: var(--s3) 0; border-bottom: 1px solid var(--rule); }
+.token-row.open { display: flex; }
+.token-row input { flex: 1; }
+
+input[type="password"], input[type="text"], textarea {
+  background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: var(--s2) var(--s3); outline: none;
+}
+input:focus, textarea:focus { border-color: var(--ink-3); }
+
+main { flex: 1; padding-bottom: var(--s8); }
+
+/* ---------------------------------------------------------------- empty state: the one bold move */
+.intro { padding: var(--s9) 0 var(--s7); }
+.intro h1 {
+  font-size: clamp(2.5rem, 7vw, 4.25rem); line-height: 1.02; letter-spacing: -0.035em;
+  font-weight: 600; margin: 0 0 var(--s5); text-wrap: balance;
+}
+.intro h1 em { font-style: normal; color: var(--ink-3); }
+.intro p { color: var(--ink-2); max-width: 52ch; margin: 0 0 var(--s6); text-wrap: pretty; }
+.stats { display: flex; gap: var(--s6); flex-wrap: wrap; margin-bottom: var(--s7); }
+.stat b { display: block; font-weight: 500; font-size: 20px; letter-spacing: -0.01em; }
+.examples { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.examples li { border-bottom: 1px solid var(--rule); }
+.examples button {
+  width: 100%; text-align: left; background: none; border: 0; cursor: pointer;
+  padding: var(--s3) 0; color: var(--ink-2); display: flex; gap: var(--s3); align-items: baseline;
+}
+.examples button:hover { color: var(--ink); }
+.examples button .mono { color: var(--ink-4); }
+
+/* ---------------------------------------------------------------- a turn */
+.turn { padding-top: var(--s7); }
+.turn + .turn { border-top: 1px solid var(--rule); margin-top: var(--s7); }
+.question { font-size: 24px; line-height: 1.25; letter-spacing: -0.015em; font-weight: 500; margin: 0 0 var(--s5); text-wrap: balance; }
+.status { color: var(--ink-3); font-size: 14px; display: flex; align-items: center; gap: var(--s2); }
+.status::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+@keyframes pulse { 50% { opacity: 0.25; } }
+
+.answer { max-width: var(--measure); color: var(--ink); }
+.answer > :first-child { margin-top: 0; }
+.answer p { margin: 0 0 var(--s4); text-wrap: pretty; }
+.answer strong { font-weight: 600; }
+.answer h3, .answer h4 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: var(--s5) 0 var(--s2); }
+.answer ul, .answer ol { margin: 0 0 var(--s4); padding-left: var(--s5); }
+.answer li { margin: 0 0 var(--s2); }
+.answer li > ul, .answer li > ol { margin: var(--s2) 0 0; }
+.answer li::marker { color: var(--ink-4); }
+.answer code { font-family: var(--mono); font-size: 0.86em; background: var(--surface-2); padding: 1px var(--s1); border-radius: 2px; }
+.answer pre { background: var(--surface-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: var(--s3) var(--s4); overflow-x: auto; }
+.answer pre code { background: none; padding: 0; }
+.answer.streaming > :last-child::after { content: "▍"; color: var(--accent); margin-left: 2px; animation: pulse 1s steps(2) infinite; }
+
+a.cite {
+  font-family: var(--mono); font-size: 11px; font-weight: 500; text-decoration: none;
+  color: var(--accent); background: var(--accent-wash); border-radius: 2px;
+  padding: 0 3px; margin: 0 1px; vertical-align: 2px; line-height: 1;
+}
+a.cite:hover, a.cite:focus-visible { background: var(--accent); color: var(--bg); outline: none; }
+
+/* ---------------------------------------------------------------- sources */
+.sources { margin-top: var(--s6); }
+.sources .label { margin-bottom: var(--s2); }
+.sources ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.sources li {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: var(--s3); align-items: baseline;
+  padding: var(--s2) 0; border-bottom: 1px solid var(--rule); font-size: 14px;
+}
+.sources li.flash { background: var(--accent-wash); }
+.sources li > * { min-width: 0; }
+.sources .refs { color: var(--accent); }
+.sources .what a { text-decoration: none; font-weight: 500; overflow-wrap: anywhere; }
+.sources .what a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sources .what small { display: block; color: var(--ink-3); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sources .when { color: var(--ink-3); text-align: right; }
+.uncited { margin-top: var(--s2); }
+
+/* ---------------------------------------------------------------- feedback + meta */
+.after { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-top: var(--s5); font-size: 14px; color: var(--ink-3); }
+.after .spacer { flex: 1; }
+.vote {
+  display: inline-flex; align-items: center; gap: var(--s1); cursor: pointer;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: var(--s1) var(--s3); color: var(--ink-2); font-size: 14px;
+}
+.vote:hover { border-color: var(--ink-3); color: var(--ink); }
+.vote[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--surface-2); }
+.vote[aria-pressed="true"].down { border-color: var(--danger); color: var(--danger); }
+.vote svg { width: 14px; height: 14px; }
+.note { display: none; width: 100%; gap: var(--s2); }
+.note.open { display: flex; }
+.note input { flex: 1; font-size: 14px; }
+.meta { font-family: var(--mono); font-size: 12px; color: var(--ink-4); }
+.error { color: var(--danger); }
+
+/* ---------------------------------------------------------------- composer */
+.composer {
+  position: sticky; bottom: 0; background: var(--bg);
+  padding: var(--s3) 0 var(--s5); border-top: 1px solid var(--rule);
+}
+.box { display: flex; gap: var(--s2); align-items: flex-end; }
+.box textarea { flex: 1; resize: none; min-height: 44px; max-height: 200px; line-height: 1.5; padding: var(--s2) var(--s3); }
+.send {
+  height: 44px; padding: 0 var(--s4); border: 0; border-radius: var(--radius); cursor: pointer;
+  background: var(--accent); color: var(--bg); font-weight: 500;
+}
+.send.stop { background: var(--ink); }
+.send:disabled { background: var(--ink-4); cursor: default; }
+.hint { margin-top: var(--s2); font-size: 12px; color: var(--ink-4); }
+
+@media (max-width: 560px) {
+  .page { padding: 0 var(--s4); }
+  .intro { padding-top: var(--s8); }
+  .sources li { grid-template-columns: 48px 1fr; }
+  .sources .when { grid-column: 2; text-align: left; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="wordmark">AskBaquiano <span>/ why is the code like this?</span></div>
+    <div class="spacer"></div>
+    <span class="repo mono" id="repo"></span>
+    <button class="linkish" id="tokenToggle" type="button">Token</button>
+  </header>
+  <div class="token-row" id="tokenRow">
+    <input type="password" id="tokenInput" placeholder="API token (only needed when the server sets API_TOKEN)" autocomplete="off">
+    <button class="vote" id="tokenSave" type="button">Save</button>
+  </div>
+
+  <main id="main">
+    <section class="intro" id="intro">
+      <h1>Ask why. <em>Get the PR where it was decided.</em></h1>
+      <p>Answers come from the code, pull requests, issues and commits of the repository, with a citation for every claim. When the reason was never written down, it says so.</p>
+      <div class="stats" id="stats"></div>
+      <div class="label" id="tryLabel" style="margin-bottom: var(--s2)" hidden>Try</div>
+      <ul class="examples" id="examples"></ul>
+    </section>
+  </main>
+
+  <div class="composer">
+    <form class="box" id="form">
+      <textarea id="q" rows="1" placeholder="Why does changing the language need a restart?" autofocus></textarea>
+      <button class="send" id="send" type="submit">Ask</button>
+    </form>
+    <div class="hint">Enter to ask · Shift+Enter for a new line · each question is answered on its own</div>
+  </div>
+</div>
+
+<script>
+const $ = (s, el = document) => el.querySelector(s);
+const store = {
+  get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } },
+  set(k, v) { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch {} },
+};
+let repo = null, controller = null;
+
+// ------------------------------------------------------------ api
+function headers(json = true) {
+  const h = json ? { "Content-Type": "application/json" } : {};
+  const t = store.get("askbaquiano.token");
+  if (t) h.Authorization = `Bearer ${t}`;
+  return h;
+}
+function needToken() { $("#tokenRow").classList.add("open"); $("#tokenInput").focus(); }
+
+async function loadRepos() {
+  const r = await fetch("/api/repos", { headers: headers(false) });
+  if (r.status === 401) return needToken();
+  const repos = await r.json();
+  if (!repos.length) return;
+  const info = repos[0];
+  repo = info.name;
+  const examples = info.examples || [];
+  $("#tryLabel").hidden = !examples.length;
+  $("#examples").innerHTML = examples.slice(0, 4).map((t, i) =>
+    `<li><button type="button"><span class="mono">0${i + 1}</span><span>${esc(t)}</span></button></li>`).join("");
+  $("#repo").textContent = repo;
+  const fmt = n => Number(n || 0).toLocaleString("en-US");
+  const latest = info.latest ? new Date(info.latest).toLocaleDateString("en-US", { month: "short", year: "numeric" }) : "—";
+  $("#stats").innerHTML = [
+    [fmt(info.decisions), "decision records"], [fmt(info.prs), "pull requests"],
+    [fmt(info.issues), "issues"], [fmt(info.chunks), "indexed chunks"], [latest, "latest decision"],
+  ].map(([v, l]) => `<div class="stat"><b class="num">${v}</b><span class="label">${l}</span></div>`).join("");
+}
+
+// ------------------------------------------------------------ markdown (small, escape-first)
+const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function inline(s, turnId) {
+  const codes = [];
+  s = esc(s).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`);
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+       .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>")
+       .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+       .replace(/\[(\d{1,2})\]/g, `<a class="cite" href="#${turnId}-s$1" data-n="$1">$1</a>`);
+  return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+}
+function markdown(src, turnId) {
+  const lines = src.replace(/\r/g, "").split("\n");
+  let html = "", para = [], stack = [], inCode = false, code = [];
+  const flushPara = () => { if (para.length) { html += `<p>${inline(para.join(" "), turnId)}</p>`; para = []; } };
+  const closeLists = (depth = 0) => { while (stack.length > depth) html += `</li></${stack.pop().tag}>`; };
+  for (const line of lines) {
+    if (/^```/.test(line)) {
+      if (inCode) { html += `<pre><code>${esc(code.join("\n"))}</code></pre>`; code = []; inCode = false; }
+      else { flushPara(); closeLists(); inCode = true; }
+      continue;
+    }
+    if (inCode) { code.push(line); continue; }
+    const h = line.match(/^(#{1,4})\s+(.*)/);
+    const li = line.match(/^(\s*)([-*]|\d+\.)\s+(.*)/);
+    if (!line.trim()) { flushPara(); continue; }
+    if (h) { flushPara(); closeLists(); html += `<h4>${inline(h[2], turnId)}</h4>`; continue; }
+    if (li) {
+      flushPara();
+      const depth = Math.min(Math.floor(li[1].length / 2), 3) + 1, tag = /\d/.test(li[2]) ? "ol" : "ul";
+      if (stack.length < depth) { while (stack.length < depth) { html += `<${tag}><li>`; stack.push({ tag }); } }
+      else { closeLists(depth); html += `</li><li>`; }
+      html += inline(li[3], turnId);
+      continue;
+    }
+    if (stack.length && /^\s+\S/.test(line)) { html += " " + inline(line.trim(), turnId); continue; }
+    closeLists();
+    para.push(line.trim());
+  }
+  if (inCode) html += `<pre><code>${esc(code.join("\n"))}</code></pre>`;
+  flushPara(); closeLists();
+  return html;
+}
+
+// ------------------------------------------------------------ a turn
+const ICON = {
+  up: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 8.5l3.2 3.2L13 5"/></svg>',
+  down: '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4l8 8M12 4l-8 8"/></svg>',
+};
+let turnCount = 0;
+
+function newTurn(question) {
+  $("#intro")?.remove();
+  const id = `t${++turnCount}`;
+  const el = document.createElement("section");
+  el.className = "turn"; el.id = id;
+  el.innerHTML = `
+    <h2 class="question"></h2>
+    <div class="status">Searching code, pull requests and issues…</div>
+    <div class="answer streaming" hidden></div>
+    <div class="sources" hidden></div>
+    <div class="after" hidden></div>`;
+  $(".question", el).textContent = question;
+  $("#main").appendChild(el);
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+  return { id, el, text: "", sources: [], done: null };
+}
+
+function renderSources(turn) {
+  const cited = new Set(turn.done ? turn.done.citations : []);
+  const groups = new Map();
+  for (const s of turn.sources) {
+    const g = groups.get(s.label) || { ...s, ns: [], kinds: [] };
+    g.ns.push(s.n); if (!g.kinds.includes(s.kind)) g.kinds.push(s.kind);
+    groups.set(s.label, g);
+  }
+  const all = [...groups.values()];
+  const shown = turn.done ? all.filter(g => g.ns.some(n => cited.has(n))) : all;
+  const hidden = all.length - shown.length;
+  // files: show "Name.kt:9-63", keep the path one line down; PRs/issues: their title
+  const short = g => /^(PR|Issue) #/.test(g.label) ? g.label : g.label.split("/").pop();
+  const detail = g => /^(PR|Issue) #/.test(g.label)
+    ? g.title.replace(/^(PR|Issue) #\d+:\s*/, "").split(" › ")[0]
+    : g.label.split("/").slice(0, -1).join("/");
+  const row = g => `
+    <li id="${turn.id}-s${g.ns[0]}" data-ns="${g.ns.join(",")}">
+      <span class="refs mono">${g.ns.map(n => `[${n}]`).join("")}</span>
+      <span class="what"><a href="${esc(g.url || "#")}" target="_blank" rel="noopener" title="${esc(g.label)}">${esc(short(g))}</a>
+        <small title="${esc(g.title)}">${esc(g.kinds.join(" · "))}${g.commits.length ? " · " + g.commits.slice(0, 1).map(esc).join(" ") : ""}${detail(g) ? " — " + esc(detail(g)) : ""}</small></span>
+      <span class="when mono num">${esc(g.date || "")}</span>
+    </li>`;
+  const box = $(".sources", turn.el);
+  box.hidden = false;
+  box.innerHTML = `<div class="label">${turn.done ? "Cited" : "Found"}</div><ol>${shown.map(row).join("")}</ol>` +
+    (hidden ? `<div class="uncited"><button class="linkish" type="button">${hidden} more retrieved but not cited</button></div>` : "");
+  const more = $(".uncited button", box);
+  if (more) more.onclick = () => { $("ol", box).insertAdjacentHTML("beforeend", all.filter(g => !shown.includes(g)).map(row).join("")); more.parentElement.remove(); };
+  // several chunks of one PR share a row: point every [n] at it
+  for (const li of box.querySelectorAll("li")) for (const n of li.dataset.ns.split(",")) if (n !== li.id.split("-s")[1]) {
+    const alias = document.createElement("span"); alias.id = `${turn.id}-s${n}`; li.querySelector(".refs").prepend(alias);
+  }
+}
+
+function renderAfter(turn) {
+  const d = turn.done, box = $(".after", turn.el);
+  box.hidden = false;
+  box.innerHTML = `
+    <span>Was this right?</span>
+    <button class="vote up" type="button" aria-pressed="false">${ICON.up}Yes</button>
+    <button class="vote down" type="button" aria-pressed="false">${ICON.down}No</button>
+    <span class="spacer"></span>
+    <span class="meta num">${(d.search_ms / 1000).toFixed(1)}s search · ${(d.answer_ms / 1000).toFixed(1)}s answer · $${d.usd.toFixed(3)} · #${d.log_id}</span>
+    <form class="note"><input type="text" maxlength="2000" placeholder="What was right or wrong? (optional, Enter to save)"><button class="vote" type="submit">Save</button></form>`;
+  let rating = null;
+  const send = async note => {
+    const r = await fetch(`/api/logs/${d.log_id}/rating`, { method: "POST", headers: headers(), body: JSON.stringify({ rating, note: note || null }) });
+    if (r.status === 401) needToken();
+    return r.ok;
+  };
+  for (const btn of box.querySelectorAll(".vote.up, .vote.down")) btn.onclick = async () => {
+    rating = btn.classList.contains("up") ? 1 : -1;
+    box.querySelectorAll(".vote.up, .vote.down").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    await send(null);
+    $(".note", box).classList.add("open"); $(".note input", box).focus();
+  };
+  $(".note", box).onsubmit = async e => {
+    e.preventDefault();
+    const input = $(".note input", box);
+    if (await send(input.value.trim())) { $(".note", box).classList.remove("open"); $(".meta", box).textContent += " · rated"; }
+  };
+}
+
+// ------------------------------------------------------------ ask (SSE over fetch: EventSource can't POST)
+async function ask(question) {
+  if (!question.trim() || controller) return;
+  const turn = newTurn(question.trim());
+  const answer = $(".answer", turn.el), status = $(".status", turn.el);
+  const nearBottom = () => window.innerHeight + window.scrollY > document.body.scrollHeight - 160;
+  setBusy(true);
+  controller = new AbortController();
+  try {
+    const r = await fetch("/api/ask", { method: "POST", headers: headers(), body: JSON.stringify({ question: question.trim(), repo }), signal: controller.signal });
+    if (r.status === 401) { status.textContent = "This server needs a token."; status.classList.add("error"); needToken(); return; }
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const reader = r.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += value;
+      let cut;
+      while ((cut = buf.indexOf("\n\n")) >= 0) {
+        const raw = buf.slice(0, cut); buf = buf.slice(cut + 2);
+        const ev = (raw.match(/^event: (.*)$/m) || [])[1];
+        const data = raw.split("\n").filter(l => l.startsWith("data: ")).map(l => l.slice(6)).join("\n");
+        if (!ev || !data) continue;
+        const payload = JSON.parse(data);
+        if (ev === "sources") { turn.sources = payload; status.textContent = "Reading the sources…"; renderSources(turn); }
+        else if (ev === "delta") {
+          const stick = nearBottom();
+          status.hidden = true; answer.hidden = false;
+          turn.text += payload.text; answer.innerHTML = markdown(turn.text, turn.id);
+          if (stick) window.scrollTo({ top: document.body.scrollHeight });
+        }
+        else if (ev === "done") { turn.done = payload; answer.classList.remove("streaming"); renderSources(turn); renderAfter(turn); }
+        else if (ev === "error") { status.hidden = false; status.textContent = payload.message; status.classList.add("error"); }
+      }
+    }
+  } catch (e) {
+    status.hidden = false; status.classList.add("error");
+    status.textContent = e.name === "AbortError" ? "Stopped." : `Couldn't reach the server (${e.message}).`;
+  } finally {
+    answer.classList.remove("streaming");
+    controller = null; setBusy(false);
+  }
+}
+
+function setBusy(busy) {
+  const b = $("#send");
+  b.textContent = busy ? "Stop" : "Ask";
+  b.classList.toggle("stop", busy);
+  b.type = busy ? "button" : "submit";
+}
+
+// ------------------------------------------------------------ wiring
+const q = $("#q");
+const grow = () => { q.style.height = "auto"; q.style.height = Math.min(q.scrollHeight, 200) + "px"; };
+q.addEventListener("input", grow);
+q.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); $("#form").requestSubmit(); } });
+$("#form").onsubmit = e => { e.preventDefault(); const v = q.value; q.value = ""; grow(); ask(v); };
+$("#send").addEventListener("click", () => { if (controller) controller.abort(); });
+$("#tokenToggle").onclick = () => $("#tokenRow").classList.toggle("open");
+$("#tokenInput").value = store.get("askbaquiano.token");
+$("#tokenSave").onclick = () => { store.set("askbaquiano.token", $("#tokenInput").value.trim()); $("#tokenRow").classList.remove("open"); loadRepos(); };
+$("#examples").onclick = e => { const b = e.target.closest("button"); if (b) ask(b.lastElementChild.textContent); };
+document.addEventListener("click", e => {
+  const c = e.target.closest("a.cite"); if (!c) return;
+  e.preventDefault();
+  const target = document.getElementById(c.getAttribute("href").slice(1));
+  const li = target?.closest("li"); if (!li) return;
+  li.scrollIntoView({ behavior: "smooth", block: "center" });
+  li.classList.add("flash"); setTimeout(() => li.classList.remove("flash"), 1200);
+});
+loadRepos().catch(() => {});
+</script>
+</body>
+</html>

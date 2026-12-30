@@ -1,0 +1,6 @@
+# Reviewed false positives: a deliberately fake key in the redaction tests, and the chunk key
+# "pr-5813-decision" in the sample records.
+tests/test_secrets.py:generic-api-key:24
+docs/design/src/gen_landing.py:generic-api-key:162
+docs/design/src/landing.html:generic-api-key:166
+site/index.html:generic-api-key:354

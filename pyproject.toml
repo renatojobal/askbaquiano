@@ -1,0 +1,40 @@
+[project]
+name = "askbaquiano"
+version = "0.1.0"
+description = "Answers why the code is the way it is, citing the pull requests, issues and commits where it was decided"
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "anthropic>=2.25,<3",
+    "voyageai>=0.6.1,<0.7",
+    "cohere>=7.4,<8",
+    "elasticsearch>=9.6,<10",
+    "qdrant-client>=1.21,<2",
+    "psycopg[binary]>=3.3,<4",
+    "python-dotenv>=1.2",
+    "tqdm>=4.70",
+    "tree-sitter>=0.27,<0.28",
+    "tree-sitter-language-pack>=2.3,<2.4",
+    "pydantic>=2.14,<3",
+    "fastapi[standard]>=0.170,<0.171",
+    "psycopg-pool>=3.3,<4",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2,<10",
+    "ruff>=0.17,<0.18",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

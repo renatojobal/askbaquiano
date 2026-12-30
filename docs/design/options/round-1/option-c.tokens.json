@@ -1,0 +1,248 @@
+{
+  "meta": {
+    "name": "Holo",
+    "rationale": "Clean sci-fi calm: deep-space black, an ice-mint signal and one holographic hairline as the only ornament; generous space for an editorial pace.",
+    "themes": [
+      "dark"
+    ]
+  },
+  "primitives": {
+    "color": {
+      "neutral": {
+        "0": "#ffffff",
+        "50": "#f2f5fa",
+        "100": "#e4e9f2",
+        "200": "#c9d1de",
+        "300": "#a2acbd",
+        "400": "#7b8698",
+        "500": "#647083",
+        "600": "#414a5a",
+        "700": "#2d3442",
+        "800": "#1c212c",
+        "850": "#151923",
+        "900": "#0e111a",
+        "950": "#070910"
+      },
+      "mint": {
+        "100": "#dcfbf1",
+        "200": "#b3f3df",
+        "300": "#84e8c9",
+        "400": "#52d6af",
+        "600": "#12916f",
+        "700": "#0d7057",
+        "800": "#0a5242",
+        "900": "#06352b"
+      },
+      "red": {
+        "100": "#fde3e1",
+        "300": "#f4a29b",
+        "800": "#7a1810",
+        "900": "#4d0f0a"
+      },
+      "amber": {
+        "100": "#fdf0d0",
+        "300": "#f2c46b",
+        "800": "#6b4a07",
+        "900": "#3d2a04"
+      },
+      "green": {
+        "100": "#dcf3e2",
+        "300": "#86d19c",
+        "800": "#1d5631",
+        "900": "#10331c"
+      },
+      "blue": {
+        "100": "#dde9fb",
+        "300": "#93b8ef",
+        "800": "#1b3f73",
+        "900": "#0f2645"
+      },
+      "holo": {
+        "300": "#b9c7ff",
+        "400": "#d6b8ff"
+      }
+    }
+  },
+  "color": {
+    "dark": {
+      "background": "{neutral.950}",
+      "on-background": "{neutral.100}",
+      "surface": "{neutral.900}",
+      "on-surface": "{neutral.100}",
+      "on-surface-variant": "{neutral.300}",
+      "surface-container": "{neutral.850}",
+      "surface-container-high": "{neutral.800}",
+      "outline": "{neutral.500}",
+      "outline-variant": "{neutral.700}",
+      "primary": "{mint.300}",
+      "on-primary": "{mint.900}",
+      "primary-container": "{mint.800}",
+      "on-primary-container": "{mint.100}",
+      "signal": "{mint.400}",
+      "signal-dim": "{mint.700}",
+      "error": "{red.300}",
+      "on-error": "{red.900}",
+      "error-container": "{red.800}",
+      "on-error-container": "{red.100}",
+      "warning-container": "{amber.800}",
+      "on-warning-container": "{amber.100}",
+      "success-container": "{green.800}",
+      "on-success-container": "{green.100}",
+      "info-container": "{blue.800}",
+      "on-info-container": "{blue.100}",
+      "inverse-surface": "{neutral.100}",
+      "on-inverse-surface": "{neutral.900}",
+      "inverse-primary": "{mint.700}",
+      "focus-ring": "{mint.200}",
+      "scrim": "{neutral.950}",
+      "holo-1": "{mint.300}",
+      "holo-2": "{holo.300}",
+      "holo-3": "{holo.400}"
+    }
+  },
+  "contrast": [
+    {
+      "fg": "on-surface-variant",
+      "bg": [
+        "background",
+        "surface",
+        "surface-container",
+        "surface-container-high"
+      ],
+      "use": "text"
+    },
+    {
+      "fg": "primary",
+      "bg": [
+        "background",
+        "surface",
+        "surface-container"
+      ],
+      "use": "text"
+    },
+    {
+      "fg": "signal",
+      "bg": [
+        "background",
+        "surface"
+      ],
+      "use": "ui"
+    },
+    {
+      "fg": "outline",
+      "bg": [
+        "background",
+        "surface"
+      ],
+      "use": "ui"
+    }
+  ],
+  "font": {
+    "display": {
+      "family": "Geist",
+      "fallback": "system-ui, sans-serif",
+      "google": "Geist:wght@400;500;600"
+    },
+    "body": {
+      "family": "Geist",
+      "fallback": "system-ui, sans-serif",
+      "google": "Geist:wght@400;500;600"
+    },
+    "mono": {
+      "family": "Geist Mono",
+      "fallback": "ui-monospace, monospace",
+      "google": "Geist Mono:wght@400;500"
+    }
+  },
+  "type": {
+    "display": {
+      "font": "display",
+      "size": 64,
+      "line": 66,
+      "weight": 500,
+      "tracking": -2.0
+    },
+    "headline": {
+      "font": "display",
+      "size": 36,
+      "line": 42,
+      "weight": 500,
+      "tracking": -0.8
+    },
+    "title": {
+      "font": "body",
+      "size": 20,
+      "line": 28,
+      "weight": 600
+    },
+    "title-sm": {
+      "font": "body",
+      "size": 16,
+      "line": 24,
+      "weight": 600
+    },
+    "body": {
+      "font": "body",
+      "size": 17,
+      "line": 28,
+      "weight": 400
+    },
+    "body-sm": {
+      "font": "body",
+      "size": 15,
+      "line": 24,
+      "weight": 400
+    },
+    "label": {
+      "font": "mono",
+      "size": 12,
+      "line": 16,
+      "weight": 500,
+      "tracking": 0.8
+    },
+    "caption": {
+      "font": "mono",
+      "size": 12,
+      "line": 16,
+      "weight": 400,
+      "tracking": 0.2
+    }
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64,
+    "20": 80,
+    "24": 96
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 20,
+    "xl": 28,
+    "full": 9999
+  },
+  "size": {
+    "control": 48,
+    "touch": 44
+  },
+  "elevation": {
+    "dark": {
+      "1": "0 1px 2px rgba(0,0,0,.5)",
+      "2": "0 8px 24px rgba(0,0,0,.45)",
+      "3": "0 24px 64px rgba(0,0,0,.6)"
+    }
+  },
+  "icons": {
+    "set": "lucide",
+    "version": "0.460.0",
+    "stroke": 1.5
+  }
+}

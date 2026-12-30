@@ -1,0 +1,243 @@
+{
+  "meta": {
+    "name": "Flight Deck",
+    "rationale": "The bold one: a cockpit instrument panel in warm graphite and amber, monospace-led, square and gridded, so the system reads like hardware.",
+    "themes": [
+      "dark"
+    ]
+  },
+  "primitives": {
+    "color": {
+      "neutral": {
+        "0": "#ffffff",
+        "50": "#f4f1ea",
+        "100": "#e8e3d8",
+        "200": "#cfc7b7",
+        "300": "#aaa290",
+        "400": "#857d6c",
+        "500": "#776f5f",
+        "600": "#4a453b",
+        "700": "#34302a",
+        "800": "#221f1b",
+        "850": "#1a1815",
+        "900": "#13120f",
+        "950": "#0b0a09"
+      },
+      "amber": {
+        "100": "#fdf0d0",
+        "300": "#f2c46b",
+        "800": "#6b4a07",
+        "900": "#3d2a04"
+      },
+      "red": {
+        "100": "#fde3e1",
+        "300": "#f4a29b",
+        "800": "#7a1810",
+        "900": "#4d0f0a"
+      },
+      "green": {
+        "100": "#dcf3e2",
+        "300": "#86d19c",
+        "800": "#1d5631",
+        "900": "#10331c"
+      },
+      "blue": {
+        "100": "#dde9fb",
+        "300": "#93b8ef",
+        "800": "#1b3f73",
+        "900": "#0f2645"
+      },
+      "gold": {
+        "100": "#ffefcf",
+        "200": "#ffdc9a",
+        "300": "#ffc35c",
+        "400": "#f5a524",
+        "600": "#b46f00",
+        "700": "#8a5500",
+        "800": "#5e3a00",
+        "900": "#3a2400"
+      }
+    }
+  },
+  "color": {
+    "dark": {
+      "background": "{neutral.950}",
+      "on-background": "{neutral.100}",
+      "surface": "{neutral.900}",
+      "on-surface": "{neutral.100}",
+      "on-surface-variant": "{neutral.300}",
+      "surface-container": "{neutral.850}",
+      "surface-container-high": "{neutral.800}",
+      "outline": "{neutral.500}",
+      "outline-variant": "{neutral.700}",
+      "primary": "{gold.300}",
+      "on-primary": "{gold.900}",
+      "primary-container": "{gold.800}",
+      "on-primary-container": "{gold.100}",
+      "signal": "{gold.400}",
+      "signal-dim": "{gold.700}",
+      "error": "{red.300}",
+      "on-error": "{red.900}",
+      "error-container": "{red.800}",
+      "on-error-container": "{red.100}",
+      "warning-container": "{amber.800}",
+      "on-warning-container": "{amber.100}",
+      "success-container": "{green.800}",
+      "on-success-container": "{green.100}",
+      "info-container": "{blue.800}",
+      "on-info-container": "{blue.100}",
+      "inverse-surface": "{neutral.100}",
+      "on-inverse-surface": "{neutral.900}",
+      "inverse-primary": "{gold.700}",
+      "focus-ring": "{gold.200}",
+      "scrim": "{neutral.950}",
+      "holo-1": "{gold.300}",
+      "holo-2": "{gold.300}",
+      "holo-3": "{gold.300}"
+    }
+  },
+  "contrast": [
+    {
+      "fg": "on-surface-variant",
+      "bg": [
+        "background",
+        "surface",
+        "surface-container",
+        "surface-container-high"
+      ],
+      "use": "text"
+    },
+    {
+      "fg": "primary",
+      "bg": [
+        "background",
+        "surface",
+        "surface-container"
+      ],
+      "use": "text"
+    },
+    {
+      "fg": "signal",
+      "bg": [
+        "background",
+        "surface"
+      ],
+      "use": "ui"
+    },
+    {
+      "fg": "outline",
+      "bg": [
+        "background",
+        "surface"
+      ],
+      "use": "ui"
+    }
+  ],
+  "font": {
+    "display": {
+      "family": "IBM Plex Mono",
+      "fallback": "ui-monospace, monospace",
+      "google": "IBM Plex Mono:wght@400;500;600"
+    },
+    "body": {
+      "family": "IBM Plex Sans",
+      "fallback": "system-ui, sans-serif",
+      "google": "IBM Plex Sans:wght@400;500;600"
+    },
+    "mono": {
+      "family": "IBM Plex Mono",
+      "fallback": "ui-monospace, monospace",
+      "google": "IBM Plex Mono:wght@400;500;600"
+    }
+  },
+  "type": {
+    "display": {
+      "font": "display",
+      "size": 52,
+      "line": 58,
+      "weight": 500,
+      "tracking": -1.0
+    },
+    "headline": {
+      "font": "display",
+      "size": 30,
+      "line": 38,
+      "weight": 500,
+      "tracking": 0
+    },
+    "title": {
+      "font": "body",
+      "size": 20,
+      "line": 28,
+      "weight": 600
+    },
+    "title-sm": {
+      "font": "body",
+      "size": 16,
+      "line": 24,
+      "weight": 600
+    },
+    "body": {
+      "font": "body",
+      "size": 17,
+      "line": 28,
+      "weight": 400
+    },
+    "body-sm": {
+      "font": "body",
+      "size": 15,
+      "line": 24,
+      "weight": 400
+    },
+    "label": {
+      "font": "mono",
+      "size": 12,
+      "line": 16,
+      "weight": 500,
+      "tracking": 1.2
+    },
+    "caption": {
+      "font": "mono",
+      "size": 12,
+      "line": 16,
+      "weight": 400,
+      "tracking": 0.2
+    }
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "5": 20,
+    "6": 24,
+    "8": 32,
+    "10": 40,
+    "12": 48,
+    "16": 64,
+    "20": 80,
+    "24": 96
+  },
+  "radius": {
+    "sm": 0,
+    "md": 0,
+    "lg": 0,
+    "full": 9999
+  },
+  "size": {
+    "control": 44,
+    "touch": 44
+  },
+  "elevation": {
+    "dark": {
+      "1": "0 1px 2px rgba(0,0,0,.5)",
+      "2": "0 8px 24px rgba(0,0,0,.45)",
+      "3": "0 24px 64px rgba(0,0,0,.6)"
+    }
+  },
+  "icons": {
+    "set": "lucide",
+    "version": "0.460.0",
+    "stroke": 1.5
+  }
+}

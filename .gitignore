@@ -1,0 +1,17 @@
+
+# Secretos
+.env
+*.pem
+*.key
+google-services.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Datos locales (extracciones, caches)
+data/
+
+# macOS
+.DS_Store

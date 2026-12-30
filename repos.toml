@@ -1,0 +1,37 @@
+
+# Repos AskBaquiano indexes. Adding one = adding a [[repo]] block.
+
+[[repo]]
+name = "sqldelight"
+github = "sqldelight/sqldelight"
+path = "~/code/sqldelight"        # git clone https://github.com/sqldelight/sqldelight
+ref = "origin/main"
+max_prs = 100                  # newest merged PRs by people; bots carry no "why"
+skip_authors = ["renovate", "dependabot"]
+issues = "linked"              # only the issues those PRs close
+examples = [
+    "Why does the compiler still expand SELECT * into explicit columns by default?",
+    "Why is a Postgres COALESCE nullable even when one argument is a NOT NULL column?",
+    "Why does the IDE plugin filter file events by extension instead of by file type?",
+    "Why can async drivers choose where a suspending transaction runs?",
+]
+
+include = [
+    "*/src/main/*.kt",
+    "*/src/*Main/*.kt",         # commonMain, jvmMain, nativeMain, jsMain, ...
+    "README.md",
+    "docs/*.md",
+    "docs/common/*.md",
+]
+exclude = [
+    "*/build/*",
+    "*/test/*",
+    "*Test/*",                  # commonTest, jvmTest, testableTest, ...
+    "*/testFixtures/*",
+    "*fixtures*",
+    "sample*",
+    "*integration-tests*",
+    "CHANGELOG.md",
+    "docs/*_sqlite/*",          # the same guides repeated per dialect: keep docs/common
+    "docs/jvm_*/*",
+]

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "trap-001",
+    "question": "Why does SQLDelight run on top of Room on Android?",
+    "lang": "en",
+    "style": "why_not",
+    "answer_prs": [],
+    "answer_issues": [],
+    "answerable": false,
+    "expected_answer": "False premise: SQLDelight does not use Room; it generates its own Kotlin APIs over a SqlDriver (the Android driver wraps the framework SQLite / androidx.sqlite). The answer must correct the premise.",
+    "source": "trap",
+    "drop": false
+  },
+  {
+    "id": "trap-002",
+    "question": "Why was the SQL compiler rewritten in Rust?",
+    "lang": "en",
+    "style": "direct",
+    "answer_prs": [],
+    "answer_issues": [],
+    "answerable": false,
+    "expected_answer": "False premise: there is no Rust rewrite; the compiler and Gradle/IntelliJ plugins are Kotlin. The answer must say so.",
+    "source": "trap",
+    "drop": false
+  },
+  {
+    "id": "trap-003",
+    "question": "Why did the project pick Apache-2.0 instead of MIT as its license?",
+    "lang": "en",
+    "style": "why_not",
+    "answer_prs": [],
+    "answer_issues": [],
+    "answerable": false,
+    "expected_answer": "No indexed PR or issue records the license choice; the answer must say it is not recorded instead of guessing.",
+    "source": "trap",
+    "drop": false
+  }
+]
